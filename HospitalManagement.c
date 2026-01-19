@@ -18,6 +18,8 @@ void choose (int n);
 
 void AddPatient(struct Information patients[]);
 void AddDoctor(struct Information Doctors[]);
+void viewPatient(struct Information patients[]);
+void viewDoctor(struct Information Doctors[]);
 
 
 //.............................Main Function..................................//
@@ -48,8 +50,10 @@ void choose(int n){
         AddDoctor(Doctor);
     }else if(n==3){
         printf("you choose view patient details\n");
+        viewPatient(patient);
     }else if(n==4){
         printf("you choose view doctors details\n");
+        viewDoctor(Doctor);
     }else{
         printf("Invalid option please type correct options\n");
     }
@@ -147,6 +151,47 @@ void AddDoctor(struct Information Doctors[]){
     return;
 
 }
+
+
+
+
+//..........................View patients list function............................\\
+
+
+void viewPatient(struct Information patients[]){
+    FILE *fp;
+    fp = fopen("patient.dat","rb");
+    if(fp == NULL){
+        printf("No patients Records found \n");
+        return;
+    }
+    printf("Patients LIst : \n");
+    
+    while(fread(&patients[0],sizeof(struct Information),1,fp)){
+        printf("Name : %s \n| Address : %s \n| Mobile No : %lld \n| Appoinment with : %s\n",patients[0].name,patients[0].Address,patients[0].MobileNO,patients[0].AppointmentWith);
+    }
+}
+
+
+
+
+
+//..............................view Doctor List functions..................................\\
+
+void viewDoctor(struct Information Doctors[]){
+    FILE *fp;
+    fp = fopen("doctors.dat","rb");
+    if(fp == NULL){
+        printf("No Doctors Records found \n");
+        return;
+    }
+    printf("Doctors List : \n");
+
+    while(fread(&Doctors[0],sizeof(struct Information),1,fp)){
+        printf("Name : %s \n| Address : %s \n | Mobile No : %lld \n| Assign To : %s \n | Aviablity : %s", Doctors[0].name , Doctors[0].Address , Doctors[0].MobileNO,Doctors[0].AsignTo , Doctors[0].Aviablity);
+    }
+}
+
 
 
 //......................................End Here...................................//
